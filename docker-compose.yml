@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  scraper:
+    build:
+      context: .
+      dockerfile: apis/scraper/Dockerfile
+    ports: ["8001:80"]
+    environment:
+      - ENVIRONMENT=development
+  pii_masker:
+    build:
+      context: .
+      dockerfile: apis/pii_masker/Dockerfile
+    ports: ["8002:80"]
+  sentiment:
+    build:
+      context: .
+      dockerfile: apis/sentiment/Dockerfile
+    ports: ["8003:80"]
+  user_agent:
+    build:
+      context: .
+      dockerfile: apis/user_agent/Dockerfile
+    ports: ["8004:80"]
+  tts:
+    build:
+      context: .
+      dockerfile: apis/tts/Dockerfile
+    ports: ["8005:80"]
+  
+  locust:
+    build:
+      context: .
+      dockerfile: tests/locust/Dockerfile
+    ports: ["8089:8089"]
+    volumes:
+      - ./tests/locust:/mnt/locust
+    command: -f /mnt/locust/locustfile.py --host http://scraper
